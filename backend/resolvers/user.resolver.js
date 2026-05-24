@@ -5,7 +5,7 @@ const userResolvers = {
         _id: (parent) => parent._id,
     },
     Query: {
-        users: () => {
+        users: (_,__,{req, res}) => {
             return users
         },
         user: (_, {userId}) => {
