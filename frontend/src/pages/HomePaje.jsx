@@ -1,10 +1,13 @@
 import { Doughnut } from "react-chartjs-2";
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
+import { useMutation } from "@apollo/client/react";
 
 import Cards from "../components/Cards";
 import TransactionForm from "../components/TransactionForm";
+import { LOGOUT } from "../graphql/mutations/user.mutation";
 
 import { MdLogout } from "react-icons/md";
+import { toast } from "react-hot-toast";
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
@@ -25,11 +28,21 @@ const HomePage = () => {
 		],
 	};
 
-	const handleLogout = () => {
-		console.log("Logging out...");
+	const [logout, { loading }] = useMutation(LOGOUT, {
+		refetchQueries: ["GetAuthenticatedUser"],
+	});
+
+	const handleLogout = async () => {
+		try {
+			await logout();
+
+		} catch (error) {
+			console.error("Logout error:", error);
+			toast.error(error.message)
+		}
+		
 	};
 
-	const loading = false;
 
 	return (
 		<>

@@ -4,20 +4,25 @@ import './index.css'
 import App from './App.jsx'
 import { BrowserRouter } from 'react-router-dom'
 import GridBackground from './components/ui/GridBackground.jsx'
-import { ApolloClient, InMemoryCache } from "@apollo/client";
+import { ApolloClient, InMemoryCache, HttpLink } from "@apollo/client";
 import { ApolloProvider } from "@apollo/client/react";
 
 const client = new ApolloClient({
-  uri: "https://localhost:4000/graphql",
+  // TODO => Update the uri on production
+  link: new HttpLink({
+    uri: "http://localhost:4000/graphql",
+    credentials: "include",
+  }),
   cache: new InMemoryCache(), // Cache configuration
-  credentials: "include", // Ensure cookies are sent with requests
 });
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter>
       <GridBackground >
-      <App />
+        <ApolloProvider client={client}>
+          <App />
+        </ApolloProvider>
       </GridBackground>
     </BrowserRouter>
   </React.StrictMode>
