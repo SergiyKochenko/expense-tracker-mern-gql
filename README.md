@@ -1,5 +1,15 @@
 # Expense Tracker (MERN + GraphQL)
 
+<h2 align="center">
+  <a href="https://expense-tracker-mern-gql.onrender.com/" target="_blank">
+    <img src="https://img.shields.io/badge/Live%20Site-Expense%20Tracker-green?style=for-the-badge&logo=vercel" alt="Live Site"/>
+  </a>
+</h2>
+
+<p align="center">
+  <a href="https://expense-tracker-mern-gql.onrender.com/" target="_blank"><b>https://expense-tracker-mern-gql.onrender.com/</b></a>
+</p>
+
 Expense Tracker is a full-stack MERN app that uses GraphQL for data access. Users can sign up, log in, and manage income/expense transactions with category statistics and a dashboard chart.
 
 ## Table of Contents
