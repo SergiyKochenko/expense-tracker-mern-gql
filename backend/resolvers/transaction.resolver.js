@@ -2,10 +2,11 @@ import  Transaction from "../models/transaction.model.js";
 
 const transactionResolver = {
     Query: {
-        transactions: async (_, __, { context }) => {
+        transactions: async (_, __, context) => {
             try {
-                if (!context.getUser()) throw new Error("Unauthorized");
-                const userId = context.getUser()._id;
+                const user = await context.getUser();
+                if (!user) throw new Error("Unauthorized");
+                const userId = user._id;
 
                 const transactions = await Transaction.find({ userId });
                 return transactions;
@@ -27,12 +28,14 @@ const transactionResolver = {
         // TODO => add categoryStatistics query
     },
     Mutation: {
-        createTransaction: async(_, { input },  context ) => {
+        createTransaction: async(_, { input }, context ) => {
             try {
+                const user = await context.getUser();
+                if (!user) throw new Error("Unauthorized");
 
                 const newTransaction = new Transaction({
                     ...input,
-                    userId: context.getUser()._id,
+                    userId: user._id,
                 })
                 await newTransaction.save();
                 return newTransaction;
