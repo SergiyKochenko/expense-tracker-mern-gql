@@ -1,10 +1,11 @@
+import { useState } from "react";
 import { FaLocationDot } from "react-icons/fa6";
 import { BsCardText } from "react-icons/bs";
 import { MdOutlinePayments } from "react-icons/md";
 import { FaSackDollar } from "react-icons/fa6";
 import { FaTrash } from "react-icons/fa";
 import { HiPencilAlt } from "react-icons/hi";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { formatDate } from "../utils/formatDate";
 import { createAvatarDataUri } from "../utils/avatar";
 import toast from "react-hot-toast";
@@ -21,9 +22,12 @@ const categoryColorMap = {
 const Card = ({ transaction, authUser }) => {
 	let { category, amount, location, date, paymentType, description } = transaction;
 	const cardClass = categoryColorMap[category];
+	const navigate = useNavigate();
 	const [deleteTransaction, { loading }] = useMutation(DELETE_TRANSACTION, {
 		refetchQueries: ["GetTransactions", "GetTransactionStatistics"],
 	});
+	const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+	const [isEditOpen, setIsEditOpen] = useState(false);
 
 	// Capitalize the first letter of the description
 	description = description[0]?.toUpperCase() + description.slice(1);
@@ -39,10 +43,24 @@ const Card = ({ transaction, authUser }) => {
 		try {
 			await deleteTransaction({ variables: { transactionId: transaction._id } });
 			toast.success("Transaction deleted successfully");
+			setIsDeleteOpen(false);
 		} catch (error) {
 			console.error("Error deleting transaction:", error);
 			toast.error(error.message);
 		}
+	};
+
+	const cancelDelete = () => {
+		setIsDeleteOpen(false);
+	};
+
+	const confirmEdit = () => {
+		setIsEditOpen(false);
+		navigate(`/transaction/${transaction._id}`);
+	};
+
+	const cancelEdit = () => {
+		setIsEditOpen(false);
 	};
 
 	return (
@@ -51,11 +69,13 @@ const Card = ({ transaction, authUser }) => {
 				<div className='flex flex-row items-center justify-between'>
 					<h2 className='text-lg font-bold text-white'>{category}</h2>
 					<div className='flex items-center gap-2'>
-						{!loading && <FaTrash className={"cursor-pointer"} onClick={handleDelete} />}
+						{!loading && (
+							<FaTrash className={"cursor-pointer"} onClick={() => setIsDeleteOpen(true)} />
+						)}
 						{loading && <div className='w-6 h-6 border-t-2 border-b-2  rounded-full animate-spin'></div>}
-						<Link to={`/transaction/${transaction._id}`}>
+						<button type='button' onClick={() => setIsEditOpen(true)}>
 							<HiPencilAlt className='cursor-pointer' size={20} />
-						</Link>
+						</button>
 					</div>
 				</div>
 				<p className='text-white flex items-center gap-1'>
@@ -88,6 +108,56 @@ const Card = ({ transaction, authUser }) => {
 					/>
 				</div>
 			</div>
+			{isDeleteOpen && (
+				<div className='fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4'>
+					<div className='w-full max-w-sm rounded-xl border border-white/10 bg-zinc-900 p-5 text-white shadow-xl'>
+						<p className='text-lg font-semibold'>Delete transaction?</p>
+						<p className='mt-2 text-sm text-zinc-300'>This action cannot be undone.</p>
+						<div className='mt-5 flex items-center justify-end gap-3'>
+							<button
+								type='button'
+								className='rounded-md border border-zinc-600 px-3 py-1.5 text-sm text-zinc-200 hover:bg-zinc-800'
+								onClick={cancelDelete}
+								disabled={loading}
+							>
+								Cancel
+							</button>
+							<button
+								type='button'
+								className='rounded-md bg-pink-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-pink-700'
+								onClick={handleDelete}
+								disabled={loading}
+							>
+								Delete
+							</button>
+						</div>
+					</div>
+				</div>
+			)}
+			{isEditOpen && (
+				<div className='fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4'>
+					<div className='w-full max-w-sm rounded-xl border border-white/10 bg-zinc-900 p-5 text-white shadow-xl'>
+						<p className='text-lg font-semibold'>Edit transaction?</p>
+						<p className='mt-2 text-sm text-zinc-300'>Open this transaction for editing?</p>
+						<div className='mt-5 flex items-center justify-end gap-3'>
+							<button
+								type='button'
+								className='rounded-md border border-zinc-600 px-3 py-1.5 text-sm text-zinc-200 hover:bg-zinc-800'
+								onClick={cancelEdit}
+							>
+								Cancel
+							</button>
+							<button
+								type='button'
+								className='rounded-md bg-pink-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-pink-700'
+								onClick={confirmEdit}
+							>
+								Edit
+							</button>
+						</div>
+					</div>
+				</div>
+			)}
 		</div>
 	);
 };

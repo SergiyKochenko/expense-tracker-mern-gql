@@ -10,7 +10,7 @@ import { useMutation, useQuery } from "@apollo/client/react";
 import { LOGOUT } from "../graphql/mutations/user.mutation";
 import { GET_TRANSACTION_STATISTICS } from "../graphql/queries/transaction.query";
 import { GET_AUTHENTICATED_USER } from "../graphql/queries/user.query";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { createAvatarDataUri } from "../utils/avatar";
 
 // const chartData = {
@@ -38,6 +38,7 @@ const HomePage = () => {
 	const [logout, { loading, client }] = useMutation(LOGOUT, {
 		refetchQueries: ["GetAuthenticatedUser"],
 	});
+	const [isLogoutOpen, setIsLogoutOpen] = useState(false);
 
 	const chartData = useMemo(() => {
 		const base = {
@@ -90,16 +91,21 @@ const HomePage = () => {
 		};
 	}, [data]);
 
-	const handleLogout = async () => {
+	const confirmLogout = async () => {
 		try {
 			await logout();
 			// Clear the Apollo Client cache FROM THE DOCS
 			// https://www.apollographql.com/docs/react/caching/advanced-topics/#:~:text=Resetting%20the%20cache,any%20of%20your%20active%20queries
 			client.resetStore();
+			setIsLogoutOpen(false);
 		} catch (error) {
 			console.error("Error logging out:", error);
 			toast.error(error.message);
 		}
+	};
+
+	const cancelLogout = () => {
+		setIsLogoutOpen(false);
 	};
 
 	const authUser = authUserData?.authUser;
@@ -127,7 +133,12 @@ const HomePage = () => {
 						/>
 						<span className='mt-1 text-sm text-orange-400'>{displayName}</span>
 					</div>
-					{!loading && <MdLogout className='mx-2 w-5 h-5 cursor-pointer' onClick={handleLogout} />}
+					{!loading && (
+						<MdLogout
+							className='mx-2 w-5 h-5 cursor-pointer'
+							onClick={() => setIsLogoutOpen(true)}
+						/>
+					)}
 					{/* loading spinner */}
 					{loading && <div className='w-6 h-6 border-t-2 border-b-2 mx-2 rounded-full animate-spin'></div>}
 				</div>
@@ -141,6 +152,32 @@ const HomePage = () => {
 					<TransactionForm />
 				</div>
 				<Cards />
+				{isLogoutOpen && (
+					<div className='fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4'>
+						<div className='w-full max-w-sm rounded-xl border border-white/10 bg-zinc-900 p-5 text-white shadow-xl'>
+							<p className='text-lg font-semibold'>Log out?</p>
+							<p className='mt-2 text-sm text-zinc-300'>Do you really want to log out of your account?</p>
+							<div className='mt-5 flex items-center justify-end gap-3'>
+								<button
+									type='button'
+									className='rounded-md border border-zinc-600 px-3 py-1.5 text-sm text-zinc-200 hover:bg-zinc-800'
+									onClick={cancelLogout}
+									disabled={loading}
+								>
+									Cancel
+								</button>
+								<button
+									type='button'
+									className='rounded-md bg-pink-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-pink-700'
+									onClick={confirmLogout}
+									disabled={loading}
+								>
+									Log out
+								</button>
+							</div>
+						</div>
+					</div>
+				)}
 			</div>
 		</>
 	);
