@@ -1,5 +1,5 @@
 import {Navigate, Routes, Route } from 'react-router-dom'
-import HomePage from './pages/HomePaje.jsx'
+import HomePage from './pages/HomePage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import SignUpPage from './pages/SignUpPage.jsx'
 import TransactionPage from './pages/TransactionPage.jsx'

@@ -59,6 +59,7 @@ const TransactionPage = () => {
 
 	useEffect(() => {
 		if (transaction) {
+			// eslint-disable-next-line react-hooks/set-state-in-effect
 			setFormData({
 				description: transaction.description || "",
 				paymentType: transaction.paymentType || "",

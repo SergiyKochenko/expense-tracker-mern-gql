@@ -1,6 +1,6 @@
 import { Doughnut } from "react-chartjs-2";
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
-import { useMutation } from "@apollo/client/react";
+import { useMutation, useQuery } from "@apollo/client/react";
 
 import Cards from "../components/Cards";
 import TransactionForm from "../components/TransactionForm";
@@ -8,6 +8,7 @@ import { LOGOUT } from "../graphql/mutations/user.mutation";
 
 import { MdLogout } from "react-icons/md";
 import { toast } from "react-hot-toast";
+import { GET_TRANSACTION_STATISTICS } from "../graphql/queries/transaction.query";
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
@@ -28,13 +29,19 @@ const HomePage = () => {
 		],
 	};
 
-	const [logout, { loading }] = useMutation(LOGOUT, {
+	const [logout, { loading, client }] = useMutation(LOGOUT, {
 		refetchQueries: ["GetAuthenticatedUser"],
 	});
+
+	const { data } = useQuery(GET_TRANSACTION_STATISTICS);
+
+	console.log("Category statistics data:", data?.categoryStatistics);
 
 	const handleLogout = async () => {
 		try {
 			await logout();
+
+			client.resetStore(); // Clear Apollo Client cache after logout
 
 		} catch (error) {
 			console.error("Logout error:", error);

@@ -14,12 +14,18 @@ type Transaction {
         transactions: [Transaction!]
         transaction(transactionId: ID!): Transaction
         # TODO => add categoryStatistics query
+        categoryStatistics: [CategoryStatistic!]
     }
 
     type Mutation {
         createTransaction(input: CreateTransactionInput!): Transaction!
         updateTransaction(input: UpdateTransactionInput!): Transaction!
         deleteTransaction(transactionId: ID!): Transaction!
+    }
+
+    type CategoryStatistic {
+        category: String!
+        totalAmount: Float!
     }
 
     input CreateTransactionInput {
