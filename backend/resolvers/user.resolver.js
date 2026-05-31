@@ -19,9 +19,10 @@ const userResolver = {
 				const salt = await bcrypt.genSalt(10);
 				const hashedPassword = await bcrypt.hash(password, salt);
 
-				// https://avatar-placeholder.iran.liara.run/
-				const boyProfilePic = `https://avatar.iran.liara.run/public/boy?username=${username}`;
-				const girlProfilePic = `https://avatar.iran.liara.run/public/girl?username=${username}`;
+				// https://www.dicebear.com/styles/avataaars/
+				const encodedUsername = encodeURIComponent(username);
+				const boyProfilePic = `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodedUsername}&gender=male`;
+				const girlProfilePic = `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodedUsername}&gender=female`;
 
 				const newUser = new User({
 					username,

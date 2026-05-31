@@ -194,7 +194,7 @@ const TransactionPage = () => {
 							id='location'
 							name='location'
 							type='text'
-							placeholder='New York'
+							placeholder='City, town, workplace, shop, office, supermarket'
 							value={formData.location}
 							onChange={handleInputChange}
 						/>
