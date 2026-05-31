@@ -12,12 +12,14 @@ Expense Tracker is a full-stack MERN app that uses GraphQL for data access. User
     - [User Stories](#user-stories)
     - [Design](#design)
     - [Wireframes](#wireframes)
-      - [Dashboard](#dashboard)
+      - [Sign Up](#sign-up)
       - [Login](#login)
+      - [Dashboard](#dashboard)
       - [Update Transaction](#update-transaction)
   - [User Interface](#user-interface)
-    - [Dashboard Screen](#dashboard-screen)
+    - [Sign Up Screen](#sign-up-screen)
     - [Login Screen](#login-screen)
+    - [Dashboard Screen](#dashboard-screen)
     - [Update Transaction Screen](#update-transaction-screen)
   - [Features](#features)
   - [Future Features](#future-features)
@@ -67,33 +69,44 @@ Expense Tracker is a full-stack MERN app that uses GraphQL for data access. User
 
 Wireframes were created for the UI.
 
-#### Dashboard
 
-![Dashboard Wireframe](assets/wireframes/dashboard.png)
+#### Sign Up
+
+![Sign Up Wireframe](assets/wireframes/signup.png)
 
 #### Login
 
 ![Login Wireframe](assets/wireframes/login.png)
 
+#### Dashboard
+
+![Dashboard Wireframe](assets/wireframes/dashboard.png)
+
 #### Update Transaction
 
 ![Update Transaction Wireframe](assets/wireframes/update-transaction.png)
+
 
 ## User Interface
 
 Screenshots of the live UI based on the deployed build.
 
-### Dashboard Screen
+### Sign Up Screen
 
-![Dashboard Screen](assets/screencapture-expense-tracker-mern-gql-onrender-2026-05-31-18_05_36.png)
+![Sign Up Screen](assets/screencapture-expense-tracker-mern-gql-onrender-signup-2026-05-31-18_23_14.png)
 
 ### Login Screen
 
 ![Login Screen](assets/screencapture-expense-tracker-mern-gql-onrender-login-2026-05-31-18_05_06.png)
 
+### Dashboard Screen
+
+![Dashboard Screen](assets/screencapture-expense-tracker-mern-gql-onrender-2026-05-31-18_05_36.png)
+
 ### Update Transaction Screen
 
 ![Update Transaction Screen](assets/screencapture-expense-tracker-mern-gql-onrender-transaction-6a1c617ad3991d5ed8d66857-2026-05-31-18_06_10.png)
+
 
 ## Features
 
